@@ -1,19 +1,20 @@
-import './HeroBlock.css';
+import styles from './HeroBlock.module.css';
 import Button from '../Button/Button';
 
-function HeroBlock({ title, subtitle, primaryAction, secondaryAction }) {
+function HeroBlock({ title, subtitle, primaryText, secondaryText }) {
   return (
-    <section className="hero" id="top">
-      <div className="hero__content">
-        <h1 className="hero__title">{title}</h1>
-        <p className="hero__subtitle">{subtitle}</p>
-        <div className="hero__actions">
-          <Button href={primaryAction.href}>{primaryAction.label}</Button>
-          <Button variant="secondary" href={secondaryAction.href}>{secondaryAction.label}</Button>
+    <section className={styles.hero} id="top">
+      <div className={styles.content}>
+        <h1 className={styles.title}>{title}</h1>
+        <p className={styles.subtitle}>{subtitle}</p>
+        <div className={styles.actions}>
+          <Button text={primaryText} variant="primary" />
+          <Button text={secondaryText} variant="secondary" />
         </div>
       </div>
-      <div className="hero__visual" aria-hidden="true">
-        <div className="hero__bean"></div>
+
+      <div className={styles.visual} aria-hidden="true">
+        <div className={styles.bean}></div>
       </div>
     </section>
   );

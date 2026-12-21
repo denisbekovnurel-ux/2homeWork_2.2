@@ -1,16 +1,22 @@
-import './Header.css';
+import styles from './Header.module.css';
 import Button from '../Button/Button';
 
-function Header({ logo, links, buttonLabel, buttonHref }) {
+function Header({ logo, links, buttonText }) {
   return (
-    <header className="header">
-      <a className="header__logo" href="#top">{logo}</a>
-      <nav className="header__nav" aria-label="Основная навигация">
-        {links.map(({ label, href }) => (
-          <a key={href} className="header__link" href={href}>{label}</a>
+    <header className={styles.header}>
+      <a className={styles.logo} href="#top">
+        {logo}
+      </a>
+
+      <nav className={styles.nav}>
+        {links.map((link) => (
+          <a key={link.href} className={styles.link} href={link.href}>
+            {link.label}
+          </a>
         ))}
       </nav>
-      <Button href={buttonHref}>{buttonLabel}</Button>
+
+      <Button text={buttonText} variant="primary" />
     </header>
   );
 }

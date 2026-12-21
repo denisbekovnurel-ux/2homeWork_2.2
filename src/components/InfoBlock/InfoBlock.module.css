@@ -6,7 +6,7 @@
   background: var(--milk);
 }
 
-.info__title {
+.title {
   margin: 0 0 20px;
   font-family: var(--font-display);
   font-size: clamp(1.6rem, 3vw, 2.4rem);
@@ -14,32 +14,32 @@
   color: var(--ink);
 }
 
-.info__text {
+.text {
   margin: 0;
   max-width: 44ch;
   font-size: 1.125rem;
 }
 
-.info__list {
+.list {
   margin: 0;
   padding: 0;
   list-style: none;
   border-top: 2px solid var(--ink);
 }
 
-.info__item {
+.item {
   padding: 24px 0;
   border-bottom: 1px solid rgba(18, 51, 43, 0.25);
 }
 
-.info__item-title {
+.itemTitle {
   margin: 0 0 6px;
   font-size: 1.2rem;
   font-weight: 600;
   color: var(--ink);
 }
 
-.info__item-text {
+.itemText {
   margin: 0;
   max-width: 52ch;
 }

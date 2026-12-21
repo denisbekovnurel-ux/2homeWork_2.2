@@ -1,17 +1,18 @@
-import './InfoBlock.css';
+import styles from './InfoBlock.module.css';
 
-function InfoBlock({ id, title, text, items }) {
+function InfoBlock({ title, text, items }) {
   return (
-    <section className="info" id={id}>
-      <div className="info__intro">
-        <h2 className="info__title">{title}</h2>
-        <p className="info__text">{text}</p>
+    <section className={styles.info} id="about">
+      <div>
+        <h2 className={styles.title}>{title}</h2>
+        <p className={styles.text}>{text}</p>
       </div>
-      <ul className="info__list">
+
+      <ul className={styles.list}>
         {items.map((item) => (
-          <li className="info__item" key={item.title}>
-            <h3 className="info__item-title">{item.title}</h3>
-            <p className="info__item-text">{item.text}</p>
+          <li key={item.title} className={styles.item}>
+            <h3 className={styles.itemTitle}>{item.title}</h3>
+            <p className={styles.itemText}>{item.text}</p>
           </li>
         ))}
       </ul>

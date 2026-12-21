@@ -9,7 +9,7 @@
   color: var(--milk);
 }
 
-.hero__title {
+.title {
   margin: 0 0 24px;
   max-width: 14ch;
   font-family: var(--font-display);
@@ -18,26 +18,25 @@
   line-height: 1.1;
 }
 
-.hero__subtitle {
+.subtitle {
   margin: 0 0 40px;
   max-width: 52ch;
   font-size: 1.125rem;
   opacity: 0.85;
 }
 
-.hero__actions {
+.actions {
   display: flex;
   flex-wrap: wrap;
   gap: 16px;
 }
 
-/* зерно, нарисованное на чистом CSS */
-.hero__visual {
+.visual {
   display: flex;
   justify-content: center;
 }
 
-.hero__bean {
+.bean {
   position: relative;
   width: min(340px, 70%);
   aspect-ratio: 3 / 4;
@@ -46,7 +45,7 @@
   transform: rotate(-18deg);
 }
 
-.hero__bean::after {
+.bean::after {
   content: '';
   position: absolute;
   top: 5%;
@@ -64,11 +63,11 @@
     padding: 48px 20px;
   }
 
-  .hero__visual {
+  .visual {
     order: -1;
   }
 
-  .hero__bean {
+  .bean {
     width: 160px;
   }
 }

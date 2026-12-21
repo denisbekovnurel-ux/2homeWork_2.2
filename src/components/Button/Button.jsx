@@ -1,13 +1,11 @@
-import './Button.css';
+import styles from './Button.module.css';
 
-function Button({ children, variant = 'primary', href, onClick }) {
-  const className = `btn btn--${variant}`;
-
-  if (href) {
-    return <a className={className} href={href} onClick={onClick}>{children}</a>;
-  }
-
-  return <button className={className} type="button" onClick={onClick}>{children}</button>;
+function Button({ text, variant = 'primary' }) {
+  return (
+    <button className={`${styles.btn} ${styles[variant]}`} type="button">
+      {text}
+    </button>
+  );
 }
 
 export default Button;

@@ -11,27 +11,27 @@
   color: var(--milk);
 }
 
-.header__logo {
+.logo {
   font-family: var(--font-display);
   font-size: 1.25rem;
   font-weight: 700;
   text-decoration: none;
 }
 
-.header__nav {
+.nav {
   display: flex;
   gap: 32px;
   margin-left: auto;
 }
 
-.header__link {
+.link {
   text-decoration: none;
   font-weight: 500;
   opacity: 0.85;
   transition: opacity 0.2s;
 }
 
-.header__link:hover {
+.link:hover {
   opacity: 1;
   text-decoration: underline;
   text-underline-offset: 6px;
@@ -42,11 +42,11 @@
     padding: 12px 20px;
   }
 
-  .header__nav {
+  .nav {
     display: none;
   }
 
-  .header__logo {
+  .logo {
     margin-right: auto;
   }
 }
