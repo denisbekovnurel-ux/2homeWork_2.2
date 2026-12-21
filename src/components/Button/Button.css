@@ -1,0 +1,38 @@
+.btn {
+  display: inline-block;
+  padding: 12px 24px;
+  border: 2px solid transparent;
+  border-radius: 999px;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 600;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+}
+
+.btn:focus-visible {
+  outline: 3px solid var(--leaf);
+  outline-offset: 3px;
+}
+
+.btn--primary {
+  background: var(--cherry);
+  color: #fff;
+}
+
+.btn--primary:hover {
+  background: #b81f33;
+}
+
+.btn--secondary {
+  background: transparent;
+  color: var(--milk);
+  border-color: var(--milk);
+}
+
+.btn--secondary:hover {
+  background: var(--milk);
+  color: var(--ink);
+}
