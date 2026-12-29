@@ -6,6 +6,7 @@ import InfoBlock from './components/InfoBlock/InfoBlock';
 import MenuBlock from './components/MenuBlock/MenuBlock';
 import Footer from './components/Footer/Footer';
 import ContactForm from './components/ContactForm/ContactForm';
+import Reviews from './components/Reviews/Reviews';
 
 const navLinks = [
   { label: 'О нас', href: '#about' },
@@ -67,6 +68,7 @@ function App() {
           items={infoItems}
         />
         <MenuBlock title="Меню" items={menuItems} buttonText="В заказ" onOrder={openModal} />
+        <Reviews />
         <ContactForm />
       </main>
 
