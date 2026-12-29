@@ -1,3 +1,5 @@
+import { useState } from 'react';
+import Modal from './components/Modal/Modal';
 import Header from './components/Header/Header';
 import HeroBlock from './components/HeroBlock/HeroBlock';
 import InfoBlock from './components/InfoBlock/InfoBlock';
@@ -35,9 +37,20 @@ const menuItems = [
 ];
 
 function App() {
+  const [isOpen, setIsOpen] = useState(false);
+  const [product, setProduct] = useState(null);
+  const phone = '+996 555 00 00 00';
+
+  const openModal = (item = null) => {
+    setProduct(item);
+    setIsOpen(true);
+  };
+
+  const closeModal = () => setIsOpen(false);
+
   return (
     <>
-      <Header logo="Тундук" links={navLinks} buttonText="Заказать" />
+      <Header logo="Тундук" links={navLinks} buttonText="Заказать" onOrder={() => openModal()} />
 
       <main>
         <HeroBlock
@@ -45,21 +58,24 @@ function App() {
           subtitle="Небольшая обжарка в центре Бишкека. Зерно берём у фермеров напрямую, жарим партиями по 5 кг, и заваривает у нас тот, кто эту партию жарил."
           primaryText="Заказать"
           secondaryText="Смотреть меню"
+          onOrder={() => openModal()}
         />
         <InfoBlock
           title="Почему к нам возвращаются"
           text="Мы не гонимся за размером. Одна обжарочная машина, шесть столиков и меню, которое помещается на одной странице."
           items={infoItems}
         />
-        <MenuBlock title="Меню" items={menuItems} buttonText="В заказ" />
+        <MenuBlock title="Меню" items={menuItems} buttonText="В заказ" onOrder={openModal} />
       </main>
 
       <Footer
         name="Тундук"
         description="Кофейня и обжарка"
         address="Бишкек, ул. Токтогула, 100"
-        phone="+996 555 00 00 00"
+        phone={phone}
       />
+
+      {isOpen && <Modal product={product} phone={phone} onClose={closeModal} />}
     </>
   );
 }

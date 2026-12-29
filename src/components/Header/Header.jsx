@@ -1,7 +1,7 @@
 import styles from './Header.module.css';
 import Button from '../Button/Button';
 
-function Header({ logo, links, buttonText }) {
+function Header({ logo, links, buttonText, onOrder }) {
   return (
     <header className={styles.header}>
       <a className={styles.logo} href="#top">
@@ -16,7 +16,7 @@ function Header({ logo, links, buttonText }) {
         ))}
       </nav>
 
-      <Button text={buttonText} variant="primary" />
+      <Button text={buttonText} variant="primary" onClick={onOrder} />
     </header>
   );
 }
