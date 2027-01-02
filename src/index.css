@@ -1,24 +1,27 @@
-@import url('https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=Unbounded:wght@500;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Unbounded:wght@500;700&display=swap');
 
 :root {
-  --ink: #12332b;
-  --milk: #f7f6f2;
-  --leaf: #c9ddb4;
-  --cherry: #d6293e;
-  --text: #1a1f1d;
-
+  --ink: #173d32;
+  --milk: #faf7ef;
+  --leaf: #dce8d2;
+  --cherry: #bd422d;
+  --text: #26372f;
+  --muted: #53655b;
+  --line: #d7ded2;
+  --paper: #fffdf7;
   --font-display: 'Unbounded', 'Arial Black', sans-serif;
   --font-body: 'Golos Text', Arial, sans-serif;
+  --gutter: max(24px, calc((100vw - 1280px) / 2));
 }
 
-*,
-*::before,
-*::after {
+*, *::before, *::after {
   box-sizing: border-box;
 }
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 100px;
+  scrollbar-gutter: stable;
 }
 
 body {
@@ -29,12 +32,39 @@ body {
   line-height: 1.6;
 }
 
+button, input, textarea {
+  font-family: inherit;
+}
+
 a {
   color: inherit;
 }
 
+:focus-visible {
+  outline: 3px solid #b34b32;
+  outline-offset: 4px;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+#root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+main {
+  flex: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-delay: 0ms !important;
   }
 }

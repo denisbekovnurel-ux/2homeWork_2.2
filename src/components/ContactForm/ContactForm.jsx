@@ -58,13 +58,15 @@ function ContactForm() {
               {label}
               <Field
                 className={`${styles.input} ${errors[name] ? styles.invalid : ''}`}
+                aria-invalid={Boolean(errors[name])}
+                aria-describedby={errors[name] ? `error-${name}` : undefined}
                 name={name}
                 type={type}
                 rows={type ? undefined : 5}
                 value={form[name]}
                 onChange={handleChange}
               />
-              {errors[name] && <span className={styles.error}>{errors[name]}</span>}
+              {errors[name] && <span id={`error-${name}`} className={styles.error}>{errors[name]}</span>}
             </label>
           );
         })}

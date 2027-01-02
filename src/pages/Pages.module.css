@@ -1,0 +1,69 @@
+.page {
+  padding: clamp(40px, 6vw, 88px) var(--gutter);
+  background: var(--leaf);
+  color: var(--ink);
+}
+
+.page h1 {
+  margin: 16px 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 4vw, 3.5rem);
+  line-height: 1.2;
+}
+
+.page a {
+  text-underline-offset: 4px;
+}
+
+.details {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(24px, 5vw, 72px);
+  margin-top: 24px;
+}
+
+.art {
+  display: grid;
+  place-items: center;
+  min-height: 300px;
+  border-radius: 24px;
+  background: #e8d3ae;
+}
+
+.art svg {
+  width: min(80%, 360px);
+}
+
+.price {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+@media (max-width: 700px) {
+  .page {
+    padding: 36px 20px;
+  }
+
+  .details {
+    grid-template-columns: 1fr;
+  }
+}
+
+.state {
+  min-height: 220px;
+  margin: 0;
+  padding: 48px var(--gutter);
+  color: var(--ink);
+}
+
+.retry {
+  padding: 10px 20px;
+  border: 1px solid var(--ink);
+  border-radius: 999px;
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+  cursor: pointer;
+}

@@ -1,5 +1,5 @@
 .reviews {
-  padding: 96px 48px;
+  padding: clamp(48px, 6vw, 88px) var(--gutter);
   background: var(--milk);
 }
 

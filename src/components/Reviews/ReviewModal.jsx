@@ -1,8 +1,10 @@
+import useDialog from '../../hooks/useDialog';
 import { useState } from 'react';
 import { createPortal } from 'react-dom';
 import styles from './ReviewModal.module.css';
 
 function ReviewModal({ onClose, onSubmit }) {
+  const dialogRef = useDialog(onClose);
   const [form, setForm] = useState({ name: '', text: '' });
   const [errors, setErrors] = useState({});
   const [isSending, setIsSending] = useState(false);
@@ -34,11 +36,11 @@ function ReviewModal({ onClose, onSubmit }) {
 
   return createPortal(
     <div className={styles.overlay} onClick={onClose}>
-      <div className={styles.window} role="dialog" aria-modal="true" onClick={(e) => e.stopPropagation()}>
+      <div className={styles.window} ref={dialogRef} role="dialog" aria-modal="true" aria-labelledby="review-title" onClick={(e) => e.stopPropagation()}>
         <button className={styles.close} type="button" onClick={onClose} aria-label="Закрыть">×</button>
 
         <form className={styles.form} onSubmit={handleSubmit} noValidate>
-          <h2 className={styles.title}>Ваш отзыв</h2>
+          <h2 id="review-title" className={styles.title}>Ваш отзыв</h2>
 
           <label className={styles.label}>
             Имя

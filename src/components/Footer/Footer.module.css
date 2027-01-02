@@ -2,7 +2,7 @@
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 24px 48px;
-  padding: 48px;
+  padding: 48px var(--gutter);
   background: var(--ink);
   color: var(--milk);
 }

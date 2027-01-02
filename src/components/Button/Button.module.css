@@ -1,18 +1,20 @@
 .btn {
-  display: inline-block;
-  padding: 12px 24px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  padding: 11px 22px;
   border: 2px solid transparent;
   border-radius: 999px;
-  font-family: var(--font-body);
-  font-size: 1rem;
-  font-weight: 600;
+  font: inherit;
+  font-weight: 700;
+  line-height: 1.35;
   cursor: pointer;
-  transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+  transition: background-color 0.2s, color 0.2s, border-color 0.2s, transform 0.2s;
 }
 
-.btn:focus-visible {
-  outline: 3px solid var(--leaf);
-  outline-offset: 3px;
+.btn:active {
+  transform: translateY(1px);
 }
 
 .primary {
@@ -21,16 +23,31 @@
 }
 
 .primary:hover {
-  background: #b81f33;
+  background: #9e3423;
 }
 
 .secondary {
   background: transparent;
-  color: var(--milk);
-  border-color: var(--milk);
+  color: var(--ink);
+  border-color: var(--ink);
 }
 
 .secondary:hover {
-  background: var(--milk);
-  color: var(--ink);
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.btn {
+  transition: background-color 200ms ease, color 200ms ease, border-color 200ms ease, transform 200ms ease, box-shadow 200ms ease;
+}
+
+@media (hover: hover) {
+  .btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 12px rgba(23, 61, 50, 0.16);
+  }
+
+  .btn:active {
+    transform: translateY(1px);
+  }
 }

@@ -1,4 +1,4 @@
-const URL = 'http://localhost:3001/reviews';
+const URL = '/api/reviews';
 
 async function request(options) {
   const response = await fetch(URL, options);
